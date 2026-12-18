@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c163b"/><stop offset="1" stop-color="#66538f"/></linearGradient><linearGradient id="robe" x2="1" y2="1"><stop stop-color="#d7badb"/><stop offset="1" stop-color="#79549a"/></linearGradient></defs>
+<rect width="180" height="250" rx="11" fill="#17132b"/><rect x="6" y="6" width="168" height="238" rx="9" fill="url(#sky)" stroke="#e9bf72" stroke-width="3"/>
+<path d="M15 28Q90 10 165 28M15 210Q90 228 165 210" fill="none" stroke="#bd9968" stroke-width="1.5"/>
+<circle cx="90" cy="54" r="31" fill="#7d66ac" opacity=".35"/>
+<path d="M90 23L98 46L122 46L102 61L110 84L90 70L70 84L78 61L58 46L82 46Z" fill="#ffedb7" stroke="#d6a85d" stroke-width="2"/>
+<path d="M21 153Q39 124 63 136L89 156L117 134Q142 123 159 153L169 196Q126 180 91 199Q52 179 11 196Z" fill="#493873"/>
+<path d="M16 195Q43 170 67 181Q92 190 117 181Q142 170 164 195L164 216H16Z" fill="#7362a0"/>
+<path d="M65 115Q53 97 63 84Q70 72 88 73Q110 69 119 89Q123 105 113 118L108 137L72 138Z" fill="#29213f"/>
+<path d="M69 103Q66 83 84 81Q104 79 112 97L108 118Q104 130 91 133Q77 131 71 119Z" fill="#f1d0bc"/>
+<path d="M68 103Q75 91 82 91Q92 100 103 92L113 104Q115 82 100 77Q78 68 67 85Z" fill="#342644"/>
+<path d="M77 109Q82 107 86 110M96 110Q101 107 105 109" stroke="#513847" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<path d="M90 111L88 118L92 119" stroke="#ce9b95" stroke-width="1.2" fill="none"/><path d="M84 124Q91 128 98 123" stroke="#9b6077" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M71 124Q60 127 54 143L38 177Q51 187 63 179L75 153L71 188Q90 200 110 188L106 153L118 179Q131 185 142 177L126 143Q119 127 108 124L99 139L90 143L81 139Z" fill="url(#robe)" stroke="#d8b8d8" stroke-width="1.2"/>
+<path d="M78 140Q90 152 102 140M74 159Q90 165 106 159M71 182Q91 191 109 182" fill="none" stroke="#e7c7dc" stroke-width="1.6"/>
+<path d="M55 146L36 176Q31 183 37 187Q43 191 49 183L65 158M125 146L144 176Q149 183 143 187Q137 191 131 183L115 158" fill="#f1d0bc" stroke="#d7acaa" stroke-width="1.1"/>
+<path d="M32 184Q40 187 47 183M133 183Q140 187 148 184" stroke="#a67e8e" fill="none"/>
+<path d="M23 211H157V235H23Z" fill="#251c3e" stroke="#b28a63" stroke-width="1"/>
+<text x="90" y="228" fill="#f9d99d" font-size="13" font-family="serif" text-anchor="middle">THE STAR</text>
+</svg>
