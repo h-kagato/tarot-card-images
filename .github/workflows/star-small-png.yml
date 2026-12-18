@@ -1,0 +1,29 @@
+name: Compress Star PNG 140x190
+on:
+  push:
+    paths: ['.github/workflows/star-small-png.yml']
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Resize and optimize
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          im=Image.open('17_The_Star_upright.png').convert('RGB')
+          im=im.resize((140,190),Image.Resampling.LANCZOS)
+          im=im.quantize(colors=64,method=Image.Quantize.MEDIANCUT)
+          path='17_The_Star_upright_140x190.png'
+          im.save(path,optimize=True)
+          import os
+          print('Compressed PNG bytes:',os.path.getsize(path))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 17_The_Star_upright_140x190.png
+          git diff --cached --quiet || (git commit -m "Add compact 140x190 Star PNG" && git push)
