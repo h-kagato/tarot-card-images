@@ -1,0 +1,49 @@
+name: Prepare inline Star SVG
+on:
+  push:
+    paths:
+      - '.github/workflows/star-inline.yml'
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install opencv-python-headless numpy
+      - name: Create compact path-only SVG
+        run: |
+          python - <<'PY'
+          import cv2,numpy as np
+          im=cv2.imread('17_The_Star_upright.png')
+          if im is None:raise Exception('Missing PNG')
+          h,w=im.shape[:2]
+          im=cv2.resize(im,(70,95),interpolation=cv2.INTER_AREA)
+          pix=np.float32(im.reshape(-1,3))
+          _,lab,colors=cv2.kmeans(pix,8,None,(cv2.TERM_CRITERIA_EPS+cv2.TERM_CRITERIA_MAX_ITER,40,.5),5,cv2.KMEANS_PP_CENTERS)
+          lab=lab.reshape(95,70)
+          order=np.argsort(np.bincount(lab.ravel()))[::-1]
+          out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 95">']
+          for idx in order:
+            mask=np.uint8(lab==idx)*255
+            contours,hier=cv2.findContours(mask,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
+            if hier is None:continue
+            paths=[]
+            for c in contours:
+              if cv2.contourArea(c)<7:continue
+              p=cv2.approxPolyDP(c,1.3,True).reshape(-1,2)
+              if len(p)<3:continue
+              paths.append('M'+' '.join(f'{x},{y}' for x,y in p)+'Z')
+            if paths:
+              b,g,r=colors[idx].astype(np.uint8)
+              out.append(f'<path fill="#{r:02x}{g:02x}{b:02x}" fill-rule="evenodd" d="{" ".join(paths)}"/>')
+          out.append('</svg>')
+          s='\n'.join(out)
+          open('17_The_Star_upright_inline.svg','w').write(s)
+          print('SVG bytes',len(s),'paths',len(out)-2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 17_The_Star_upright_inline.svg
+          git diff --cached --quiet || (git commit -m "Add compact path-only Star SVG for inline test" && git push)
